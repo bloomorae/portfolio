@@ -1,0 +1,1063 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Discover | BLOOMORAE</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #f8f5ed;
+      color: #344638;
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* NAVIGATION */
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 8%;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 25px;
+      letter-spacing: 4px;
+      color: #425d49;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 35px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #536652;
+      font-size: 11px;
+      letter-spacing: 2px;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #b77e82;
+    }
+
+    /* INTRO */
+
+    .intro {
+      text-align: center;
+      padding: 95px 20px 85px;
+    }
+
+    .intro .small {
+      color: #a77e78;
+      font-size: 11px;
+      letter-spacing: 4px;
+      margin-bottom: 25px;
+    }
+
+    .intro h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(42px, 7vw, 78px);
+      font-weight: 500;
+      line-height: 1.15;
+    }
+
+    .intro h1 span {
+      color: #b77e82;
+      font-style: italic;
+    }
+
+    .intro p {
+      color: #7b8274;
+      font-size: 14px;
+      line-height: 1.9;
+      max-width: 480px;
+      margin: 25px auto 0;
+    }
+
+    .flower {
+      font-size: 27px;
+      margin-top: 25px;
+      color: #b77e82;
+    }
+
+    /* PROJECT SECTIONS */
+
+    .creations {
+      padding: 45px 8% 110px;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 55px;
+    }
+
+    .section-heading p {
+      color: #a77e78;
+      font-size: 10px;
+      letter-spacing: 4px;
+      margin-bottom: 14px;
+    }
+
+    .section-heading h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      font-weight: 500;
+    }
+
+    .category {
+      max-width: 1050px;
+      margin: 0 auto 85px;
+    }
+
+    .category-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
+      font-weight: 500;
+      margin-bottom: 30px;
+      color: #425d49;
+    }
+
+    .category-title span {
+      color: #b77e82;
+      font-style: italic;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 38px;
+    }
+
+    /* PROJECT CARD */
+
+    .project-card {
+      background: #fffdf7;
+      padding: 15px;
+      border-radius: 5px;
+      box-shadow: 0 12px 35px rgba(64, 76, 56, 0.07);
+
+      transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 22px 45px rgba(64, 76, 56, 0.15);
+    }
+
+    /* ORIGINAL CSS PROJECT PREVIEWS */
+
+    .project-image {
+      width: 100%;
+      height: 290px;
+      overflow: hidden;
+      border-radius: 3px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .preview-art {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.6s ease;
+    }
+
+    .project-card:hover .preview-art {
+      transform: scale(1.06);
+    }
+
+    .preview-window {
+      width: 77%;
+      min-height: 175px;
+      background: rgba(255,255,255,0.88);
+      border-radius: 9px;
+      padding: 18px;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.09);
+      text-align: center;
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 17px;
+    }
+
+    .window-dots i {
+      width: 6px;
+      height: 6px;
+      background: #c99da6;
+      border-radius: 50%;
+    }
+
+    .preview-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 27px;
+      font-weight: 500;
+      margin-bottom: 7px;
+    }
+
+    .preview-subtitle {
+      font-size: 9px;
+      letter-spacing: 2px;
+      color: #8a8b7c;
+    }
+
+    .preview-decoration {
+      font-size: 40px;
+      margin: 12px 0;
+    }
+
+    .preview-button {
+      display: inline-block;
+      padding: 7px 15px;
+      border-radius: 30px;
+      font-size: 8px;
+      letter-spacing: 2px;
+      margin-top: 8px;
+      background: #b77e82;
+      color: white;
+    }
+
+    /* BLOOMNOTE */
+
+    .bloomnote-art {
+      background: linear-gradient(135deg, #f2dce2, #f8ede3, #e7d9c8);
+    }
+
+    .bloomnote-art::before {
+      content: "✿";
+      position: absolute;
+      font-size: 100px;
+      color: rgba(183,126,130,0.3);
+      top: 10px;
+      left: 20px;
+    }
+
+    .bloomnote-art::after {
+      content: "✿";
+      position: absolute;
+      font-size: 120px;
+      color: rgba(183,126,130,0.25);
+      bottom: -20px;
+      right: 20px;
+    }
+
+    .bloomnote-art .preview-title {
+      color: #98677c;
+    }
+
+    /* DEAR DAY */
+
+    .dearday-art {
+      background: linear-gradient(135deg, #dce8d9, #f5eedc, #e7dfc8);
+    }
+
+    .dearday-art::before {
+      content: "☘";
+      position: absolute;
+      font-size: 110px;
+      color: rgba(73,106,77,0.17);
+      left: 15px;
+      bottom: 0;
+    }
+
+    .dearday-art::after {
+      content: "✧";
+      position: absolute;
+      font-size: 100px;
+      color: rgba(183,126,130,0.3);
+      right: 20px;
+      top: 0;
+    }
+
+    .dearday-art .preview-title {
+      color: #536b53;
+    }
+
+    /* DETECTIVE ARCHIVES */
+
+    .detective-art {
+      background: linear-gradient(135deg, #202d39, #394858, #786b60);
+    }
+
+    .detective-art .preview-window {
+      background: rgba(245,239,221,0.95);
+    }
+
+    .detective-art .preview-title {
+      color: #384653;
+    }
+
+    .detective-art .preview-button {
+      background: #43576a;
+    }
+
+    .detective-art::before {
+      content: "⌕";
+      position: absolute;
+      color: rgba(255,255,255,0.13);
+      font-size: 170px;
+      left: 10px;
+      top: -35px;
+    }
+
+    .detective-art::after {
+      content: "✦";
+      position: absolute;
+      color: rgba(255,255,255,0.3);
+      font-size: 65px;
+      right: 20px;
+      bottom: 10px;
+    }
+
+    /* JUNGLE WORLD */
+
+    .jungle-art {
+      background: linear-gradient(135deg, #163d31, #47744c, #a1a96c);
+    }
+
+    .jungle-art .preview-window {
+      background: rgba(244,244,215,0.94);
+    }
+
+    .jungle-art .preview-title {
+      color: #365c3d;
+    }
+
+    .jungle-art .preview-button {
+      background: #4c7950;
+    }
+
+    .jungle-art::before {
+      content: "🌿";
+      position: absolute;
+      font-size: 105px;
+      left: 5px;
+      bottom: -15px;
+    }
+
+    .jungle-art::after {
+      content: "🌴";
+      position: absolute;
+      font-size: 105px;
+      right: 0;
+      top: -15px;
+    }
+
+    /* JEEHUB */
+
+    .jeehub-art {
+      background: linear-gradient(135deg, #dce7ef, #e8e4f3, #d6e8e1);
+    }
+
+    .jeehub-art .preview-window {
+      background: rgba(255,255,255,0.94);
+    }
+
+    .jeehub-art .preview-title {
+      color: #405b78;
+    }
+
+    .jeehub-art .preview-button {
+      background: #587da0;
+    }
+
+    .jeehub-art::before {
+      content: "∑";
+      position: absolute;
+      font-family: serif;
+      font-size: 130px;
+      color: rgba(67,103,143,0.2);
+      left: 15px;
+      top: -15px;
+    }
+
+    .jeehub-art::after {
+      content: "π";
+      position: absolute;
+      font-family: serif;
+      font-size: 120px;
+      color: rgba(67,103,143,0.2);
+      right: 15px;
+      bottom: -20px;
+    }
+
+    /* JEE 2028 */
+
+    .jee2028-art {
+      background: linear-gradient(135deg, #e6e1d2, #d6dfd0, #e5d9ca);
+    }
+
+    .jee2028-art .preview-window {
+      background: rgba(255,255,255,0.91);
+    }
+
+    .jee2028-art .preview-title {
+      color: #465c49;
+    }
+
+    .jee2028-art .preview-button {
+      background: #627d61;
+    }
+
+    .jee2028-art::before {
+      content: "✧";
+      position: absolute;
+      font-size: 115px;
+      color: rgba(79,110,78,0.23);
+      left: 10px;
+      bottom: -15px;
+    }
+
+    .jee2028-art::after {
+      content: "2028";
+      position: absolute;
+      font-family: 'Playfair Display', serif;
+      font-size: 65px;
+      color: rgba(79,110,78,0.18);
+      right: 10px;
+      top: 10px;
+    }
+
+    /* PROJECT DETAILS */
+
+    .project-info {
+      padding: 25px 12px 18px;
+    }
+
+    .project-number {
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: #b77e82;
+    }
+
+    .project-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 29px;
+      font-weight: 500;
+      margin: 10px 0;
+    }
+
+    .project-info p {
+      color: #7c8277;
+      font-size: 13px;
+      line-height: 1.8;
+      min-height: 48px;
+    }
+
+    .visit-link {
+      display: inline-block;
+      margin-top: 22px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #9aab91;
+      text-decoration: none;
+      color: #526c53;
+      font-size: 11px;
+      letter-spacing: 2px;
+      transition: 0.3s;
+    }
+
+    .visit-link:hover {
+      color: #b77e82;
+      border-color: #b77e82;
+      letter-spacing: 3px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      text-align: center;
+      padding: 55px 20px;
+      background: #eaece1;
+    }
+
+    footer p {
+      color: #73806d;
+      font-size: 11px;
+      letter-spacing: 2px;
+      line-height: 2;
+    }
+
+    footer h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 27px;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 700px) {
+
+      nav {
+        padding: 22px 6%;
+      }
+
+      .logo {
+        font-size: 19px;
+        letter-spacing: 2px;
+      }
+
+      .nav-links {
+        gap: 15px;
+      }
+
+      .nav-links a {
+        font-size: 9px;
+        letter-spacing: 1px;
+      }
+
+      .intro {
+        padding: 75px 20px;
+      }
+
+      .project-grid {
+        grid-template-columns: 1fr;
+        max-width: 470px;
+        margin: auto;
+      }
+
+      .project-image {
+        height: 250px;
+      }
+
+      .creations {
+        padding-left: 6%;
+        padding-right: 6%;
+      }
+
+      .category-title {
+        font-size: 26px;
+      }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+
+  <nav>
+
+    <div class="logo">BLOOMORAE</div>
+
+    <div class="nav-links">
+      <a href="about.html">ABOUT ME</a>
+      <a href="#creations">MY CREATIONS</a>
+    </div>
+
+  </nav>
+
+
+  <!-- INTRODUCTION -->
+
+  <section class="intro">
+
+    <div class="small">A LITTLE WORLD OF IDEAS</div>
+
+    <h1>
+      Made with <span>curiosity.</span><br>
+      Built with imagination.
+    </h1>
+
+    <p>
+      A collection of little ideas that turned into real projects.
+      Explore the things I've imagined, created and brought to life.
+    </p>
+
+    <div class="flower">✿</div>
+
+  </section>
+
+
+  <!-- MY CREATIONS -->
+
+  <section class="creations" id="creations">
+
+    <div class="section-heading">
+
+      <p>THE CREATIVE CORNER</p>
+      <h2>My Creations</h2>
+
+    </div>
+
+
+    <!-- DIGITAL EXPERIENCES -->
+
+    <div class="category">
+
+      <h2 class="category-title">
+        Digital <span>Experiences</span>
+      </h2>
+
+      <div class="project-grid">
+
+
+        <!-- BLOOMNOTE -->
+
+        <div class="project-card">
+
+          <div class="project-image">
+
+            <div class="preview-art bloomnote-art">
+
+              <div class="preview-window">
+
+                <div class="window-dots">
+                  <i></i><i></i><i></i>
+                </div>
+
+                <div class="preview-subtitle">
+                  A LITTLE GIFT OF LOVE
+                </div>
+
+                <div class="preview-title">
+                  Bloomnote
+                </div>
+
+                <div class="preview-decoration">💐</div>
+
+                <div class="preview-button">
+                  CREATE SOMETHING BEAUTIFUL
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="project-info">
+
+            <div class="project-number">
+              01 / DIGITAL EXPERIENCE
+            </div>
+
+            <h3>Bloomnote</h3>
+
+            <p>
+              A little digital flower shop where you can create
+              bouquets, add thoughtful notes and share them
+              with someone special.
+            </p>
+
+            <a
+              class="visit-link"
+              href="https://bloomorae.github.io/bloomnote0/"
+              target="_blank"
+              rel="noopener"
+            >
+              EXPLORE BLOOMNOTE ↗
+            </a>
+
+          </div>
+
+        </div>
+
+
+        <!-- DEAR DAY -->
+
+        <div class="project-card">
+
+          <div class="project-image">
+
+            <div class="preview-art dearday-art">
+
+              <div class="preview-window">
+
+                <div class="window-dots">
+                  <i></i><i></i><i></i>
+                </div>
+
+                <div class="preview-subtitle">
+                  MAKE TODAY YOURS
+                </div>
+
+                <div class="preview-title">
+                  Dear Day
+                </div>
+
+                <div class="preview-decoration">🌿</div>
+
+                <div class="preview-button">
+                  PLAN YOUR DAY
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="project-info">
+
+            <div class="project-number">
+              02 / DIGITAL PLANNER
+            </div>
+
+            <h3>Dear Day</h3>
+
+            <p>
+              A personal digital space to plan your days,
+              track little habits, collect thoughts and
+              make room for yourself.
+            </p>
+
+            <a
+              class="visit-link"
+              href="https://bloomorae.github.io/dearday/"
+              target="_blank"
+              rel="noopener"
+            >
+              EXPLORE DEAR DAY ↗
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- GAMES AND ADVENTURES -->
+
+    <div class="category">
+
+      <h2 class="category-title">
+        Games & <span>Adventures</span>
+      </h2>
+
+      <div class="project-grid">
+
+
+        <!-- DETECTIVE ARCHIVES -->
+
+        <div class="project-card">
+
+          <div class="project-image">
+
+            <div class="preview-art detective-art">
+
+              <div class="preview-window">
+
+                <div class="window-dots">
+                  <i></i><i></i><i></i>
+                </div>
+
+                <div class="preview-subtitle">
+                  EVERY CLUE MATTERS
+                </div>
+
+                <div class="preview-title">
+                  Detective Archives
+                </div>
+
+                <div class="preview-decoration">🔎</div>
+
+                <div class="preview-button">
+                  OPEN THE CASE
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="project-info">
+
+            <div class="project-number">
+              03 / WORK IN PROGRESS
+            </div>
+
+            <h3>Detective Archives</h3>
+
+            <p>
+              Step into a world of mysteries, clues and
+              investigations. Every mystery has a story
+              waiting to be discovered.
+            </p>
+
+            <a
+              class="visit-link"
+              href="https://bloomorae.github.io/detactivearchives/"
+              target="_blank"
+              rel="noopener"
+            >
+              EXPLORE THE ARCHIVES ↗
+            </a>
+
+          </div>
+
+        </div>
+
+
+        <!-- JUNGLE WORLD -->
+
+        <div class="project-card">
+
+          <div class="project-image">
+
+            <div class="preview-art jungle-art">
+
+              <div class="preview-window">
+
+                <div class="window-dots">
+                  <i></i><i></i><i></i>
+                </div>
+
+                <div class="preview-subtitle">
+                  LET THE ADVENTURE BEGIN
+                </div>
+
+                <div class="preview-title">
+                  Jungle World
+                </div>
+
+                <div class="preview-decoration">🌴</div>
+
+                <div class="preview-button">
+                  ENTER THE JUNGLE
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="project-info">
+
+            <div class="project-number">
+              04 / ADVENTURE GAME
+            </div>
+
+            <h3>Jungle World Playground</h3>
+
+            <p>
+              A playful little jungle world filled with
+              exploration, imagination and fun adventures.
+            </p>
+
+            <a
+              class="visit-link"
+              href="https://jungle-world-playground.lovable.app"
+              target="_blank"
+              rel="noopener"
+            >
+              EXPLORE JUNGLE WORLD ↗
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- LEARNING AND EDUCATION -->
+
+    <div class="category">
+
+      <h2 class="category-title">
+        Learning & <span>Education</span>
+      </h2>
+
+      <div class="project-grid">
+
+
+        <!-- JEEHUB -->
+
+        <div class="project-card">
+
+          <div class="project-image">
+
+            <div class="preview-art jeehub-art">
+
+              <div class="preview-window">
+
+                <div class="window-dots">
+                  <i></i><i></i><i></i>
+                </div>
+
+                <div class="preview-subtitle">
+                  YOUR LEARNING SPACE
+                </div>
+
+                <div class="preview-title">
+                  JeeHub
+                </div>
+
+                <div class="preview-decoration">📚</div>
+
+                <div class="preview-button">
+                  START LEARNING
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="project-info">
+
+            <div class="project-number">
+              05 / LEARNING PLATFORM
+            </div>
+
+            <h3>JeeHub</h3>
+
+            <p>
+              A dedicated digital learning space designed
+              around JEE preparation, study resources
+              and academic progress.
+            </p>
+
+            <a
+              class="visit-link"
+              href="https://jeehub01.lovable.app"
+              target="_blank"
+              rel="noopener"
+            >
+              EXPLORE JEEHUB ↗
+            </a>
+
+          </div>
+
+        </div>
+
+
+        <!-- JEE 2028 -->
+
+        <div class="project-card">
+
+          <div class="project-image">
+
+            <div class="preview-art jee2028-art">
+
+              <div class="preview-window">
+
+                <div class="window-dots">
+                  <i></i><i></i><i></i>
+                </div>
+
+                <div class="preview-subtitle">
+                  YOUR JOURNEY STARTS HERE
+                </div>
+
+                <div class="preview-title">
+                  JEE 2028
+                </div>
+
+                <div class="preview-decoration">✏️</div>
+
+                <div class="preview-button">
+                  BEGIN YOUR JOURNEY
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="project-info">
+
+            <div class="project-number">
+              06 / EDUCATION PROJECT
+            </div>
+
+            <h3>JEE 2028</h3>
+
+            <p>
+              A dedicated JEE preparation project built
+              to make the learning journey more organized,
+              focused and accessible.
+            </p>
+
+            <a
+              class="visit-link"
+              href="https://bloomorae.github.io/jee2028/"
+              target="_blank"
+              rel="noopener"
+            >
+              EXPLORE JEE 2028 ↗
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <h2>Little ideas. Made real.</h2>
+
+    <p>MADE WITH CURIOSITY · BLOOMORAE</p>
+
+    <p>© 2026 BLOOMORAE</p>
+
+  </footer>
+
+</body>
+</html>

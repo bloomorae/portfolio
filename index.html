@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BLOOMORAE — Little Ideas. Made Real.</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <main class="landing">
+
+        <!-- Background decoration -->
+        <div class="background-glow glow-one"></div>
+        <div class="background-glow glow-two"></div>
+
+        <div class="little-flower flower-one">✿</div>
+        <div class="little-flower flower-two">✿</div>
+        <div class="little-flower flower-three">✧</div>
+        <div class="little-flower flower-four">✧</div>
+
+        <!-- Floating letters -->
+        <div class="letter-stage" id="letterStage">
+
+            <div class="letters" id="letters">
+                <span class="letter" style="--i:0">B</span>
+                <span class="letter" style="--i:1">L</span>
+                <span class="letter" style="--i:2">O</span>
+                <span class="letter" style="--i:3">O</span>
+                <span class="letter" style="--i:4">M</span>
+                <span class="letter" style="--i:5">O</span>
+                <span class="letter" style="--i:6">R</span>
+                <span class="letter" style="--i:7">A</span>
+                <span class="letter" style="--i:8">E</span>
+            </div>
+
+        </div>
+
+        <!-- Main text -->
+        <div class="content">
+
+            <p class="tagline" id="tagline">
+                LITTLE IDEAS. MADE REAL.
+            </p>
+
+            <p class="subtext">
+                A collection of creativity, imagination and little digital adventures.
+            </p>
+
+            <div class="buttons">
+
+                <button id="arrangeButton" class="arrange-button">
+                    BRING IT TOGETHER ✧
+                </button>
+
+                <a href="discover.html" class="discover-button" id="discoverButton">
+                    DISCOVER <span>↗</span>
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- Bottom text -->
+        <footer>
+            <span>CREATED WITH CURIOSITY</span>
+            <span>✿</span>
+            <span>BY BLOOMORAE</span>
+        </footer>
+
+    </main>
+
+    <script>
+
+        const letters = document.querySelectorAll(".letter");
+        const arrangeButton = document.getElementById("arrangeButton");
+        const tagline = document.getElementById("tagline");
+        const discoverButton = document.getElementById("discoverButton");
+
+        let arranged = false;
+
+        // Random floating positions
+        function scatterLetters() {
+
+            letters.forEach((letter, index) => {
+
+                const x = Math.random() * 80 - 40;
+                const y = Math.random() * 180 - 90;
+                const rotation = Math.random() * 65 - 32;
+
+                letter.style.setProperty("--x", x + "vw");
+                letter.style.setProperty("--y", y + "px");
+                letter.style.setProperty("--rotation", rotation + "deg");
+
+                letter.classList.remove("arranged");
+
+            });
+
+            arranged = false;
+            tagline.classList.remove("visible");
+            discoverButton.classList.remove("visible");
+
+            arrangeButton.textContent = "BRING IT TOGETHER ✧";
+        }
+
+        // Arrange letters into BLOOMORAE
+        function arrangeLetters() {
+
+            letters.forEach((letter, index) => {
+
+                letter.classList.add("arranged");
+
+                letter.style.setProperty("--x", "0px");
+                letter.style.setProperty("--y", "0px");
+                letter.style.setProperty("--rotation", "0deg");
+
+            });
+
+            tagline.classList.add("visible");
+            discoverButton.classList.add("visible");
+
+            arrangeButton.textContent = "SCATTER AGAIN ↗";
+
+            arranged = true;
+
+        }
+
+        arrangeButton.addEventListener("click", () => {
+
+            if (!arranged) {
+                arrangeLetters();
+            } else {
+                scatterLetters();
+            }
+
+        });
+
+        // Gentle cursor interaction
+        const stage = document.getElementById("letterStage");
+
+        stage.addEventListener("mousemove", (event) => {
+
+            if (arranged) return;
+
+            const rect = stage.getBoundingClientRect();
+
+            const mouseX = event.clientX - rect.left;
+            const mouseY = event.clientY - rect.top;
+
+            letters.forEach((letter, index) => {
+
+                const rectLetter = letter.getBoundingClientRect();
+
+                const centerX = rectLetter.left - rect.left + rectLetter.width / 2;
+                const centerY = rectLetter.top - rect.top + rectLetter.height / 2;
+
+                const dx = centerX - mouseX;
+                const dy = centerY - mouseY;
+
+                const distance = Math.sqrt(dx * dx + dy * dy);
+
+                if (distance < 110) {
+
+                    letter.style.setProperty(
+                        "--cursor-x",
+                        (dx / distance) * 12 + "px"
+                    );
+
+                    letter.style.setProperty(
+                        "--cursor-y",
+                        (dy / distance) * 12 + "px"
+                    );
+
+                } else {
+
+                    letter.style.setProperty("--cursor-x", "0px");
+                    letter.style.setProperty("--cursor-y", "0px");
+
+                }
+
+            });
+
+        });
+
+        stage.addEventListener("mouseleave", () => {
+
+            letters.forEach(letter => {
+                letter.style.setProperty("--cursor-x", "0px");
+                letter.style.setProperty("--cursor-y", "0px");
+            });
+
+        });
+
+        // Start with floating letters
+        scatterLetters();
+
+    </script>
+
+</body>
+</html>
