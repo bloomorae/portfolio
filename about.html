@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Me — BLOOMORAE</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'DM Sans', sans-serif;
+            background: #faf7f2;
+            color: #51463f;
+        }
+
+        .about-page {
+            min-height: 100vh;
+            padding: 40px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .back-link {
+            display: inline-block;
+            text-decoration: none;
+            color: #8d786d;
+            font-size: 13px;
+            letter-spacing: 2px;
+            margin-bottom: 60px;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            color: #c18d9b;
+            transform: translateX(-5px);
+        }
+
+        .about-container {
+            max-width: 750px;
+            margin: auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .small-label {
+            color: #c18d9b;
+            font-size: 11px;
+            letter-spacing: 4px;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(42px, 8vw, 76px);
+            font-weight: 500;
+            margin: 0 0 15px;
+            color: #67544e;
+        }
+
+        .intro {
+            font-size: 16px;
+            line-height: 1.9;
+            color: #8c7c72;
+            max-width: 550px;
+        }
+
+        .divider {
+            width: 55px;
+            height: 2px;
+            background: #d9aab4;
+            margin: 35px 0;
+        }
+
+        .fun-facts {
+            background: rgba(255,255,255,0.65);
+            border: 1px solid #eee4df;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 35px 0;
+            box-shadow: 0 10px 35px rgba(100,70,60,0.04);
+        }
+
+        .fun-facts h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            font-weight: 500;
+            margin-top: 0;
+            color: #765c59;
+        }
+
+        .fact {
+            padding: 15px 0;
+            border-bottom: 1px solid #f0e9e5;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .fact:last-child {
+            border-bottom: none;
+        }
+
+        .fact span {
+            color: #bd8796;
+            margin-right: 10px;
+        }
+
+        .closing {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            line-height: 1.7;
+            color: #98747a;
+            margin: 40px 0;
+        }
+
+        .home-button {
+            display: inline-block;
+            padding: 14px 25px;
+            border: 1px solid #d8b4b9;
+            border-radius: 30px;
+            text-decoration: none;
+            color: #98747a;
+            font-size: 12px;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+
+        .home-button:hover {
+            background: #d8b4b9;
+            color: white;
+        }
+
+        .decoration {
+            position: absolute;
+            color: #d9b9b8;
+            opacity: 0.55;
+            pointer-events: none;
+        }
+
+        .flower-one {
+            top: 100px;
+            right: 10%;
+            font-size: 55px;
+        }
+
+        .flower-two {
+            bottom: 100px;
+            left: 5%;
+            font-size: 40px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 100px;
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: #b6a49b;
+        }
+
+        @media (max-width: 600px) {
+            .about-page {
+                padding: 25px 20px;
+            }
+
+            .back-link {
+                margin-bottom: 45px;
+            }
+
+            .fun-facts {
+                padding: 22px;
+            }
+
+            .flower-one {
+                right: 5%;
+                top: 65px;
+                font-size: 35px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="about-page">
+
+        <div class="decoration flower-one">✿</div>
+        <div class="decoration flower-two">✧</div>
+
+        <a href="index.html" class="back-link">
+            ← BACK TO BLOOMORAE
+        </a>
+
+        <div class="about-container">
+
+            <p class="small-label">
+                THE HUMAN BEHIND THE SCREEN
+            </p>
+
+            <h1>Oh, hello there! ♡</h1>
+
+            <p class="intro">
+                Just a girl with a head full of ideas,
+                approximately zero chill, and an unhealthy
+                tendency to turn random thoughts into projects.
+                Welcome to my little corner of the internet.
+            </p>
+
+            <div class="divider"></div>
+
+            <section class="fun-facts">
+
+                <h2>Some very important facts about me.</h2>
+
+                <div class="fact">
+                    <span>✿</span>
+                    Ldki hun, ldka nhi.
+                </div>
+
+                <div class="fact">
+                    <span>✿</span>
+                    Human hun, alien nhi.
+                </div>
+
+                <div class="fact">
+                    <span>✿</span>
+                    10th pass. Academically surviving.
+                </div>
+
+                <div class="fact">
+                    <span>✿</span>
+                    JEE ki taiyaari karni thi, websites bana rahi hun.
+                </div>
+
+                <div class="fact">
+                    <span>✿</span>
+                    IIT jaana tha, GitHub pahunch gayi.
+                </div>
+
+                <div class="fact">
+                    <span>✿</span>
+                    HTML, CSS aur AI ki kripa se creations banati hun.
+                </div>
+
+                <div class="fact">
+                    <span>✿</span>
+                    100 ideas, 0 chill.
+                </div>
+
+                <div class="fact">
+                    <span>✿</span>
+                    Professionally confused, creatively employed.
+                </div>
+
+            </section>
+
+            <p class="closing">
+                "Bas ek ladki hun jo padhne baithti hai
+                aur naye projects bana ke uthti hai." ♡
+            </p>
+
+            <a href="index.html" class="home-button">
+                TAKE ME HOME ✧
+            </a>
+
+        </div>
+
+        <footer>
+            MADE WITH CURIOSITY & A LITTLE CHAOS ✿
+        </footer>
+
+    </main>
+
+</body>
+</html>
